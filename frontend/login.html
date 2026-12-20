@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | AirPool AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="section">
+    <div class="container">
+      <div class="card auth-card">
+        <h1>Log in</h1>
+        <p class="text-muted">Welcome back. Log in to see your rides and groups.</p>
+        <div id="demo-banner"></div>
+        <div id="form-alert" tabindex="-1"></div>
+        <form id="login-form" data-auth="login" novalidate>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" required data-validate="email">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required data-validate="required" data-password>
+          </div>
+          <label class="check"><input type="checkbox" id="show-password"> Show password</label>
+          <button class="btn btn--primary btn--block" type="submit" data-text="Log in" data-loading-text="Logging in…">Log in</button>
+        </form>
+        <p class="auth-links">New to AirPool AI? <a href="register.html">Create an account</a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Local development database: PostgreSQL with the PostGIS extension.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: airpool-db
+    environment:
+      POSTGRES_USER: airpool
+      POSTGRES_PASSWORD: airpool
+      POSTGRES_DB: airpool
+    ports:
+      - "5432:5432"
+    volumes:
+      - airpool_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airpool -d airpool"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  airpool_pgdata:
