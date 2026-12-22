@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a ride | AirPool AI</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/ride.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" class="section">
+    <div class="container">
+      <div class="page-head">
+        <h1>Find a ride</h1>
+        <p class="text-muted">Tell us about your flight and where you are going. We will look for riders heading your way.</p>
+      </div>
+
+      <div class="card" id="page-loading" aria-busy="true">
+        <div class="skeleton" style="height:1.4rem;width:40%"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+      </div>
+
+      <div class="empty" id="auth-gate" hidden>
+        <h2>Log in to request a ride</h2>
+        <p class="text-muted">We need your account so we can match you safely with other verified riders.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn--primary" href="login.html?next=find-ride.html">Log in</a>
+          <a class="btn btn--ghost" href="register.html">Create account</a>
+        </div>
+      </div>
+
+      <div class="ride-layout" id="request-view" hidden>
+        <section aria-label="Ride request">
+          <div id="demo-banner"></div>
+          <div id="form-alert" tabindex="-1"></div>
+          <form id="ride-form" novalidate>
+            <fieldset class="form-section">
+              <legend>Step 1: Your flight</legend>
+              <div class="field">
+                <label for="flight-no">Flight number</label>
+                <div class="field-row">
+                  <input class="input" id="flight-no" type="text" autocomplete="off" autocapitalize="characters" placeholder="AI123" aria-describedby="flight-no-hint">
+                  <button class="btn btn--secondary" type="button" id="flight-lookup">Look up</button>
+                </div>
+                <span class="field__hint" id="flight-no-hint">We use your landing time to work out when you will be ready.</span>
+              </div>
+              <div class="flight-card" id="flight-card" hidden></div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Step 2: Where are you going?</legend>
+              <div class="field">
+                <label for="place-search">Search for an address or area</label>
+                <div class="combo">
+                  <input class="input" id="place-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-results" aria-describedby="place-status" autocomplete="off" placeholder="Type at least 3 letters">
+                  <ul class="combo__list" id="place-results" role="listbox" aria-label="Matching places" hidden></ul>
+                </div>
+                <span class="field__hint" id="place-status" aria-live="polite">Or tap the map to drop a pin, and drag the pin to adjust it.</span>
+              </div>
+              <div class="row" style="margin-bottom:.75rem">
+                <button class="btn btn--secondary" type="button" id="use-location">Share my location</button>
+                <button class="btn btn--ghost" type="button" id="use-here" hidden>Set drop-off to my location</button>
+              </div>
+              <p class="field__hint" id="locate-status" aria-live="polite"></p>
+              <p class="field__hint" id="pickup-check" aria-live="polite"></p>
+              <div class="map-box" id="map" role="group" aria-label="Map for choosing your drop-off. Search above, or tap the map to place the pin."></div>
+              <div class="selected-place" id="selected-place" aria-live="polite"></div>
+              <p class="field__hint">Privacy: your location is used only in this page, to centre the map and check you are near the airport. We save only the drop-off point you choose.</p>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Step 3: Luggage and preferences</legend>
+              <div class="field">
+                <label for="bags">Checked bags</label>
+                <input class="input" id="bags" name="bags" type="number" min="0" max="4" value="1" inputmode="numeric" aria-describedby="bags-hint">
+                <span class="field__hint" id="bags-hint">The cab has 4 boot slots shared by the whole group. Fewer bags means more possible matches. Checked bags add baggage wait time.</span>
+              </div>
+              <div class="field">
+                <label for="max-wait">How long can you wait for a group?</label>
+                <select class="input" id="max-wait" name="max_wait">
+                  <option value="10">10 minutes</option><option value="15">15 minutes</option>
+                  <option value="20" selected>20 minutes</option><option value="30">30 minutes</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="check"><input type="checkbox" id="women-only"> Women-only group</label>
+                <span class="field__hint" id="women-only-hint"></span>
+              </div>
+            </fieldset>
+
+            <button class="btn btn--primary btn--block" type="submit" data-text="Request a shared ride" data-loading-text="Sending request…">Request a shared ride</button>
+          </form>
+        </section>
+
+        <aside class="card summary" aria-labelledby="sum-title" aria-live="polite">
+          <h2 id="sum-title" style="font-size:1.15rem">Your ride so far</h2>
+          <dl>
+            <div><dt>Flight</dt><dd id="sum-flight">Look up your flight</dd></div>
+            <div><dt>Estimated ready time</dt><dd id="sum-ready">After you look up your flight</dd></div>
+            <div><dt>Luggage</dt><dd id="sum-bags">1 bag</dd></div>
+            <div><dt>Drop-off</dt><dd id="sum-drop">Choose a drop-off</dd></div>
+            <div><dt>Distance from the airport, in a straight line</dt><dd id="sum-fare" class="num">Choose a drop-off</dd></div>
+          </dl>
+          <p class="text-muted" style="margin:1rem 0 0;font-size:.9rem">Ready time is landing time plus 10 minutes to walk, plus 20 minutes if you have checked bags. The server confirms the final time. Your fare is worked out from the road distance when you send the request.</p>
+        </aside>
+      </div>
+
+      <section class="card status-panel" id="status-panel" hidden aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

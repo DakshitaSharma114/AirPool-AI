@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AirPool AI groups airport passengers heading the same way and splits the cab fare fairly.">
+  <title>AirPool AI: share your airport cab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <h1 id="hero-title">Land, match, and share the ride home.</h1>
+          <p>AirPool AI groups you with travellers heading your way, based on when you will actually reach the pickup point, and splits the fare so nobody pays more than riding alone.</p>
+          <div class="row">
+            <a class="btn btn--primary" href="find-ride.html">Find a ride</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="hero__points">
+            <li>Matched by landing time, delays and baggage wait</li>
+            <li>Every fare share comes with its calculation</li>
+            <li>Verified riders, women-only groups and ride PINs</li>
+          </ul>
+        </div>
+
+        <article class="ticket" aria-labelledby="ticket-title">
+          <div class="ticket__main">
+            <div class="row" style="justify-content: space-between">
+              <h2 id="ticket-title" style="font-size:1rem;margin:0">Example shared ride</h2>
+              <span class="badge badge--demo">Demo data</span>
+            </div>
+            <p class="ticket__route"><strong>Airport</strong><span class="text-muted">30 km</span><strong>City centre</strong></p>
+            <div class="field">
+              <label for="demo-stop">Your drop-off</label>
+              <select class="input" id="demo-stop"></select>
+            </div>
+            <ul class="ticket__list" id="demo-shares" aria-live="polite"></ul>
+          </div>
+          <div class="ticket__stub">
+            <div>
+              <div class="text-muted">You pay</div>
+              <div class="ticket__big num" id="demo-you">₹300</div>
+            </div>
+            <div class="text-muted" style="text-align:right">Riding alone<br><span class="num" id="demo-solo">₹900</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title">How a shared ride comes together</h2>
+        <ol class="steps">
+          <li><h3>Enter your flight and drop-off</h3><p>We estimate when you will reach the pickup point, including walking and baggage time.</p></li>
+          <li><h3>Review your group</h3><p>See your co-riders, the route and your fare before you accept.</p></li>
+          <li><h3>Ride and split</h3><p>Share your trip with people you trust, get dropped in order, and pay only your share.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-labelledby="why-title">
+      <div class="container">
+        <h2 id="why-title">Fair, clear and safe by design</h2>
+        <div class="feature-list">
+          <div><h3>Matched by when you are ready</h3><p>Flight delays, walking time and baggage wait decide who rides together, not who booked first.</p></div>
+          <div><h3>A split you can check</h3><p>Anyone who gets down early or adds a detour pays accordingly, and the working is shown.</p></div>
+          <div><h3>Wait or go, with numbers</h3><p>See the chance of another rider joining and whether waiting is worth your time.</p></div>
+          <div><h3>Seats and bags counted</h3><p>A group only forms when every passenger and their luggage fit.</p></div>
+          <div><h3>Changes need your approval</h3><p>If someone cancels and your fare rises, you choose to accept, wait for a new rider, or ride solo.</p></div>
+          <div><h3>Safety built in</h3><p>Verified riders, women-only groups, ride PINs and live trip sharing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0" aria-labelledby="map-title">
+      <div class="container split">
+        <div>
+          <h2 id="map-title">Pickup points and routes on one map</h2>
+          <p class="text-muted">Pickup, drop-offs and the cab’s position will appear here once map integration is added.</p>
+          <span class="badge badge--info">Coming later</span>
+        </div>
+        <div class="map-placeholder" role="img" aria-label="Map placeholder showing a route from the airport to two drop-off points">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M60 230 C 140 200, 170 120, 250 110 S 340 70, 350 50" fill="none" stroke="#0d4f8b" stroke-width="4" stroke-dasharray="10 8"/>
+            <circle cx="60" cy="230" r="10" fill="#ffb400"/><circle cx="250" cy="110" r="8" fill="#0d4f8b"/><circle cx="350" cy="50" r="8" fill="#0d4f8b"/>
+          </svg>
+          <span class="map-placeholder__label">Map placeholder</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Find your group before you collect your bags.</h2>
+        <div class="row">
+          <a class="btn btn--primary" href="find-ride.html">Find a ride</a>
+          <a class="btn btn--ghost" href="register.html">Create account</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer preview of every component. Open index.html?ds to show it. -->
+    <section class="section ds-preview" id="ds-preview" hidden aria-labelledby="ds-title">
+      <div class="container">
+        <h2 id="ds-title">Design system preview</h2>
+        <h3>Buttons</h3>
+        <div class="row">
+          <button class="btn btn--primary" type="button">Primary</button>
+          <button class="btn btn--secondary" type="button">Secondary</button>
+          <button class="btn btn--ghost" type="button">Ghost</button>
+          <button class="btn btn--danger" type="button">Danger</button>
+          <button class="btn btn--primary" type="button" disabled>Disabled</button>
+          <button class="btn btn--secondary" type="button" id="ds-loading">Click for loading</button>
+        </div>
+        <h3>Status badges</h3>
+        <div class="row">
+          <span class="badge badge--success">Confirmed</span><span class="badge badge--warning">Waiting</span>
+          <span class="badge badge--danger">Cancelled</span><span class="badge badge--info">Proposed</span>
+          <span class="badge badge--neutral">Draft</span><span class="badge badge--demo">Demo data</span>
+        </div>
+        <h3>Alerts</h3>
+        <div class="alert alert--success" role="status"><div>Your request was saved.</div></div>
+        <div class="alert alert--warning" role="status"><div>Your flight is delayed by 25 minutes.</div></div>
+        <div class="alert alert--error" role="alert"><div>We could not reach the server. Try again.</div></div>
+        <div class="alert alert--info" role="status"><div>Matching runs about every 20 seconds.</div></div>
+        <h3>Form field with an error</h3>
+        <div class="field" style="max-width:24rem">
+          <label for="ds-email">Email</label>
+          <input class="input" id="ds-email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="ds-email-err">
+          <span class="field__error" id="ds-email-err">Enter an email address such as name@example.com.</span>
+        </div>
+        <h3>Loading and empty states</h3>
+        <div class="card" aria-busy="true"><div class="skeleton" style="height:1.2rem;width:60%"></div><div class="skeleton" style="height:1rem;margin-top:.75rem"></div></div>
+        <div class="empty" style="margin-top:1rem"><h3>No rides yet</h3><p class="text-muted">Request a ride and your group will appear here.</p><a class="btn btn--secondary" href="find-ride.html">Find a ride</a></div>
+        <h3>Notifications</h3>
+        <div class="row">
+          <button class="btn btn--ghost" type="button" data-toast="success">Success toast</button>
+          <button class="btn btn--ghost" type="button" data-toast="error">Error toast</button>
+          <button class="btn btn--ghost" type="button" data-toast="warning">Warning toast</button>
+          <button class="btn btn--ghost" type="button" data-toast="info">Info toast</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

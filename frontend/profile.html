@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | AirPool AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="section">
+    <div class="container">
+      <div class="page-head"><h1>Profile</h1><p class="text-muted">Your details, verification and trusted contacts.</p></div>
+      <div class="card" id="page-loading" aria-busy="true">
+        <div class="skeleton" style="height:1.4rem;width:40%"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+      </div>
+      <div class="empty" id="auth-gate" hidden>
+        <h2>Log in to continue</h2>
+        <p class="text-muted">This page shows your own account, so you need to be logged in.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn--primary" href="login.html" data-login>Log in</a>
+          <a class="btn btn--ghost" href="register.html">Create account</a>
+        </div>
+      </div>
+      <div id="profile-root" hidden>
+        <div class="two-col">
+          <section class="card" aria-labelledby="details-title">
+            <h2 id="details-title">Your details</h2>
+            <div id="profile-alert"></div>
+            <form id="profile-form" novalidate>
+              <div class="field"><label for="pf-name">Full name</label><input class="input" id="pf-name" name="full_name" autocomplete="name" data-validate="full_name"></div>
+              <div class="field"><label for="pf-email">Email</label><input class="input" id="pf-email" name="email" type="email" readonly aria-describedby="pf-email-hint"><span class="field__hint" id="pf-email-hint">Your email cannot be changed here.</span></div>
+              <div class="field"><label for="pf-phone">Mobile number</label><input class="input" id="pf-phone" name="phone" type="tel" autocomplete="tel" data-validate="phone"></div>
+              <div class="field"><label for="pf-gender">Gender</label>
+                <select class="input" id="pf-gender" name="gender" data-validate="gender" aria-describedby="pf-gender-hint">
+                  <option value="">Choose one</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option><option value="undisclosed">Prefer not to say</option>
+                </select><span class="field__hint" id="pf-gender-hint">Used only to offer women-only groups.</span></div>
+              <button class="btn btn--primary" type="submit" data-text="Save changes" data-loading-text="Saving…">Save changes</button>
+            </form>
+          </section>
+          <div class="stack">
+            <section class="card" aria-labelledby="verify-title"><h2 id="verify-title">Verification</h2><div id="verification-body"></div></section>
+            <section class="card" aria-labelledby="contacts-title">
+              <h2 id="contacts-title">Trusted contacts</h2>
+              <p class="text-muted">People who can receive your live trip link. Up to 3.</p>
+              <div id="contacts-list" aria-live="polite"></div>
+              <form id="contact-form" novalidate style="margin-top:1rem">
+                <div class="field"><label for="ct-name">Name</label><input class="input" id="ct-name" name="name" data-validate="full_name"></div>
+                <div class="field"><label for="ct-phone">Mobile number</label><input class="input" id="ct-phone" name="phone" type="tel" data-validate="phone"></div>
+                <button class="btn btn--secondary" type="submit" data-text="Add contact" data-loading-text="Adding…">Add contact</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

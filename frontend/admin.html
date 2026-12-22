@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin overview (demo) | AirPool AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="section">
+    <div class="container">
+      <div class="page-head"><h1>Admin overview</h1><p class="text-muted">System counts and simulator controls. Demo data.</p></div>
+      <div class="card" id="page-loading" aria-busy="true">
+        <div class="skeleton" style="height:1.4rem;width:40%"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+        <div class="skeleton" style="height:2.75rem;margin-top:1rem"></div>
+      </div>
+      <div class="empty" id="auth-gate" hidden>
+        <h2>Log in to continue</h2>
+        <p class="text-muted">This page shows your own account, so you need to be logged in.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn--primary" href="login.html" data-login>Log in</a>
+          <a class="btn btn--ghost" href="register.html">Create account</a>
+        </div>
+      </div>
+      <div id="admin-root" class="stack" hidden>
+        <div class="alert alert--warning" role="note"><div>Demo admin page. In demo mode any logged-in user can open it. In the real app the server must check an admin role for every action here.</div></div>
+        <section class="card"><h2>Overview</h2><dl class="fare-summary" id="admin-stats"></dl></section>
+        <section class="card">
+          <h2>Simulator</h2>
+          <p class="text-muted">Development tools that change demo data in this browser.</p>
+          <div class="row">
+            <button class="btn btn--secondary" type="button" id="sim-add" data-text="Add 5 demo requests" data-loading-text="Adding…">Add 5 demo requests</button>
+            <button class="btn btn--secondary" type="button" id="sim-delay" data-text="Delay flight 6E204 by 10 min" data-loading-text="Delaying…">Delay flight 6E204 by 10 min</button>
+            <button class="btn btn--primary" type="button" id="sim-tick" data-text="Run matching now" data-loading-text="Matching…">Run matching now</button>
+          </div>
+        </section>
+        <section class="card"><h2>Recent requests</h2><div id="admin-table"></div></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
